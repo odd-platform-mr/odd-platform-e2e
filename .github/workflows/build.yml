@@ -1,0 +1,55 @@
+name: Build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    name: Lint, format check and compile the tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: odd-platform-e2e
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.x'
+      - name: Lint, format check and compile the tests
+        working-directory: odd-platform-e2e
+        run: |
+          npm ci
+          npm run lint:ci
+          npm run format:check
+          npm run build
+
+  image:
+    name: Build the platform image the tests run against
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: odd-platform-e2e
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/odd-platform-api
+          path: odd-platform-api
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/odd-platform-contract
+          path: odd-platform-contract
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/odd-platform-ui
+          path: odd-platform-ui
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build the platform image the tests run against
+        working-directory: odd-platform-api
+        run: ./gradlew jibDockerBuild -x test -x checkstyleMain -x checkstyleTest --image odd-platform:e2e-latest-build

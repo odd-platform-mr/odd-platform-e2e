@@ -23,7 +23,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:fix": "eslint --fix . && npm run format",
-    "prepare": "cd ../ && husky install ./tests/.husky"
+    "prepare": "husky install .husky"
   },
   "lint-staged": {
     "**/*.{js,jsx,ts,tsx}": [

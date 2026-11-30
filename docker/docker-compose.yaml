@@ -42,7 +42,7 @@ services:
     image: python:3.9.12-alpine3.15
     container_name: odd-e2e-injector
     volumes:
-      - ../../injector:/injector
+      - ../../odd-platform-deployment/injector:/injector
       - ./injector:/samples
     command:
       - sh

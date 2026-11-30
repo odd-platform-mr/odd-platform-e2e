@@ -18,9 +18,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 node_modules/
-/tests/test-results/
-/tests/playwright-report/
-/tests/dist/
+/test-results/
+/playwright-report/
+/dist/
 /playwright/.cache/
 .tool-versions
 .vscode

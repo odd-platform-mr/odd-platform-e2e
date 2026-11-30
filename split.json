@@ -1,0 +1,25 @@
+{
+  "upstream": "https://github.com/opendatadiscovery/odd-platform",
+  "upstream_branch": "main",
+  "upstream_commit": "015f6fa2dac9b6d0dfd00b6b6d9baab9329e6c4f",
+  "repository": "odd-platform-e2e",
+  "kind": "e2e-tests",
+  "kept_paths": [
+    "LICENSE.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    ".editorconfig",
+    ".github/CODEOWNERS",
+    ".github/ISSUE_TEMPLATE/",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".gitignore"
+  ],
+  "path_renames": {
+    "tests/README.md": "DEVELOPMENT.md",
+    "tests/": ""
+  },
+  "historical_paths": 13,
+  "requires": ["odd-platform-deployment"],
+  "optional": ["odd-platform-contract", "odd-platform-ui", "odd-platform-api"]
+}
